@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.vertical-text {
+  writing-mode: vertical-lr;
+  text-orientation: mixed;
+}
+
+@layer base {
+  body {
+    @apply antialiased;
+  }
+}
+
+@layer components {
+  .sidebar-icon {
+    @apply w-10 h-10 flex items-center justify-center rounded-xl transition-colors;
+  }
+
+  .sidebar-icon.active {
+    @apply bg-blue-600 text-white;
+  }
+
+  .sidebar-icon:not(.active) {
+    @apply text-gray-400 hover:bg-gray-50;
+  }
+}
+
+@keyframes gradient-x {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+@layer utilities {
+  .animate-gradient-x {
+    animation: gradient-x 8s ease infinite;
+    background-size: 400% 400%;
+  }
+
+  .animate-float-slow {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .animate-float-medium {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-float-fast {
+    animation: float 2s ease-in-out infinite;
+  }
+
+  .animate-float-faster {
+    animation: float 1.5s ease-in-out infinite;
+  }
+
+  .animate-float-fastest {
+    animation: float 1s ease-in-out infinite;
+  }
+}
